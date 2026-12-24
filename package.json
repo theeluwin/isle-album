@@ -1,0 +1,19 @@
+{
+  "name": "isle-album",
+  "description": "우리가 살던 섬",
+  "version": "1.0.0",
+  "private": true,
+  "author": "theeluwin",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "start": "node tools/serve.cjs",
+    "build": "node tools/build.cjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}

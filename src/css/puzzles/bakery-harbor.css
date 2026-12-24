@@ -1,0 +1,399 @@
+.p12 {
+  --p12-ink: #655040;
+  --p12-sea: #456982;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  margin: 0 auto;
+  isolation: isolate;
+  text-align: center;
+  width: min(100%, max(250px, calc(100dvh - 10.5rem)));
+}
+.p12 .p12-scene,
+.p12 .p12-item,
+.p12 .p12-camera,
+.p12 .p12-shine,
+.p12 .p12-symbol {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  width: 100%;
+  height: auto;
+}
+.p12 button.p12-dish,
+.p12 button.p12-pie,
+.p12 button.p12-move {
+  padding: 0;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  display: block;
+  touch-action: none;
+  color: var(--p12-ink);
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  transition: none;
+  transform: none;
+  line-height: 1;
+  filter: none;
+}
+.p12 button.p12-dish:active,
+.p12 button.p12-pie:active {
+  transform: none;
+  filter: none;
+}
+.p12 .p12-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.p12 .p12-table,
+.p12 .p12-view {
+  position: relative;
+  aspect-ratio: 3/2;
+  width: 100%;
+}
+.p12 .p12-scene {
+  border-radius: 5px;
+  height: 100%;
+}
+.p12 .p12-d0 {
+  --p12-cx: 18.6275%;
+  --p12-size: 20.7843%;
+}
+.p12 .p12-d1 {
+  --p12-cx: 50%;
+  --p12-size: 22.451%;
+}
+.p12 .p12-d2 {
+  --p12-cx: 80.9804%;
+  --p12-size: 20.7843%;
+}
+.p12 .p12-plated {
+  position: absolute;
+  bottom: 9.4118%;
+  width: var(--p12-size);
+  left: calc(var(--p12-cx) - var(--p12-size) / 2);
+}
+.p12 .p12-fresh .p12-item {
+  animation: p12-place 0.36s cubic-bezier(0.2, 0.8, 0.36, 1);
+  transform-origin: 50% 90%;
+}
+.p12 .p12-from-tray {
+  z-index: 1;
+  pointer-events: none;
+  --p12-start: 153%, 145%;
+}
+.p12 .p12-from-tray.p12-d1 {
+  --p12-start: 140%, 133%;
+}
+.p12 .p12-from-tray.p12-d2 {
+  --p12-start: -304%, 145%;
+}
+.p12 .p12-from-tray .p12-item {
+  animation-name: p12-serve;
+  animation-duration: 0.43s;
+}
+.p12 .p12-from-tray .p12-shine {
+  animation-delay: 0.29s;
+}
+.p12 .p12-shine {
+  position: absolute;
+  width: 30%;
+  right: -9%;
+  top: 0;
+  animation: p12-shine 0.85s ease-out both;
+}
+.p12 button.p12-dish {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 30.68%;
+  left: calc(var(--p12-cx) - 15.34%);
+  border-radius: 1rem;
+  cursor: pointer;
+}
+.p12 button.p12-dish:focus-visible {
+  outline: none;
+}
+.p12 .p12-mark {
+  position: absolute;
+  top: 77.2618%;
+  left: 34.5%;
+  width: 31%;
+  height: 14.3%;
+  display: grid;
+  place-items: center;
+  transition: transform 0.19s ease;
+}
+.p12 .p12-mark::before {
+  content: '';
+  position: absolute;
+  inset: -11% -39%;
+  border-radius: 50%;
+  border: 1.5px dashed #91653977;
+  transition:
+    background 0.17s,
+    border-color 0.15s;
+}
+.p12 .p12-symbol {
+  position: relative;
+  opacity: 0.87;
+  filter: saturate(0.91);
+}
+.p12 .p12-d1 .p12-symbol {
+  width: 116%;
+}
+.p12 .p12-dish:is(:focus-visible, .p12-over, .p12-chosen, .p12-dragging) .p12-mark {
+  transform: scale(1.11);
+}
+.p12 .p12-dish:is(:focus-visible, .p12-over, .p12-chosen, .p12-dragging) .p12-mark::before {
+  background: #f5d27e66;
+  border-color: #946132;
+}
+.p12 .p12-miss .p12-mark {
+  animation: p12-wiggle 0.39s ease-out;
+}
+.p12 .p12-tray {
+  position: relative;
+  width: 92.1%;
+  margin: 1.8% auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  border-radius: 12px;
+  background: #f5dfbb;
+  border: 1px solid #bd8c57;
+  box-shadow:
+    inset 0 0 0 3px #f9e5c5,
+    inset 0 0 0 4px #d0a972,
+    0 2px #b57d48;
+}
+.p12 .p12-slot {
+  display: grid;
+  place-items: center;
+  width: 69%;
+  aspect-ratio: 1/0.97;
+}
+.p12 button.p12-pie {
+  grid-area: 1/1;
+  position: relative;
+  cursor: grab;
+  width: 100%;
+}
+.p12 .p12-pie .p12-item {
+  position: relative;
+  transform: translateY(-2%) scale(0.94);
+  transform-origin: 50% 78%;
+  filter: drop-shadow(0 3px 1px #72351426);
+  transition:
+    transform 0.2s,
+    filter 0.18s;
+}
+.p12 .p12-pie:is(:focus-visible, .p12-over, .p12-chosen, .p12-dragging) .p12-item {
+  transform: translateY(-11%) scale(1.08) rotate(-3deg);
+  filter: drop-shadow(0 2px 0 #fff8d7) drop-shadow(0 6px 3px #7b482e44);
+}
+.p12 .p12-pie.p12-dragging,
+.p12 .p12-dish.p12-dragging {
+  z-index: 4;
+  cursor: grabbing;
+}
+.p12 .p12-pie.p12-dragging .p12-item {
+  transition: none;
+}
+.p12.p12-harbour {
+  width: min(100%, max(250px, calc(150dvh - 20rem)));
+}
+.p12 .p12-view {
+  overflow: hidden;
+  border-radius: 5px;
+  cursor: ew-resize;
+}
+.p12 .p12-view.p12-over-cat {
+  cursor: ns-resize;
+}
+.p12 .p12-view.p12-sliding {
+  cursor: grabbing;
+}
+.p12 .p12-camera,
+.p12 .p12-far,
+.p12 .p12-foreground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.p12 .p12-camera {
+  color: #584531a6;
+  filter: drop-shadow(0 1px 0.5px #fff6e8);
+  transition:
+    opacity 0.3s,
+    color 0.22s;
+}
+.p12 .p12-far {
+  transform: translateX(var(--p12-x));
+  animation: p12-sail 0.34s cubic-bezier(0.2, 0.68, 0.28, 1);
+}
+/* 142px wide in the 1536×1024 art, centered on the ship's mast and hull. */
+.p12 .p12-boat {
+  position: absolute;
+  top: var(--p12-ship);
+  transform: translateY(-50%);
+  width: 9.244792%;
+  left: -4.622396%;
+}
+.p12 .p12-foreground {
+  transform: translateY(var(--p12-y));
+  animation: p12-raise 0.34s cubic-bezier(0.2, 0.68, 0.28, 1);
+}
+.p12 .p12-sliding :is(.p12-far, .p12-foreground) {
+  animation: none;
+}
+.p12 .p12-view.p12-near .p12-camera {
+  color: #45765c;
+}
+.p12.p12-caught .p12-camera {
+  animation: p12-away 0.58s ease-in-out 0.18s both;
+}
+.p12.p12-caught .p12-shine {
+  top: 24%;
+  right: 35%;
+  width: 8%;
+  animation-delay: 0.27s;
+}
+.p12 .p12-rail {
+  width: min(100%, 354px);
+  display: flex;
+  justify-content: space-between;
+  gap: 4%;
+  margin: clamp(7px, 1.5vh, 16px) auto 2px;
+}
+.p12.p12-caught .p12-rail {
+  animation: p12-away 0.46s ease-out both;
+}
+.p12 .p12-axis {
+  --tint: #a25c32;
+  --wash: #f9e9d4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 46%;
+}
+.p12 .p12-horizontal {
+  --tint: var(--p12-sea);
+  --wash: #e2edf1;
+}
+.p12 .p12-mini {
+  display: block;
+  width: min(32%, 44px);
+  min-width: 0;
+  pointer-events: none;
+}
+.p12 .p12-vertical .p12-mini {
+  border-radius: 50%;
+  background: #fbebd3;
+}
+.p12 button.p12-move {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  width: 44px;
+  color: var(--tint);
+  background: var(--wash);
+  border: 1px solid #8a6b443d;
+  transition:
+    transform 0.18s ease-out,
+    background-color 0.17s;
+}
+.p12 button.p12-move:not(:disabled):active {
+  transform: scale(0.92);
+}
+.p12 button.p12-move:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+@keyframes p12-sail {
+  from {
+    transform: translateX(var(--p12-x0));
+  }
+}
+@keyframes p12-raise {
+  from {
+    transform: translateY(var(--p12-y0));
+  }
+}
+@keyframes p12-away {
+  to {
+    opacity: 0;
+  }
+}
+@media (hover: hover) {
+  .p12 .p12-dish:hover .p12-mark {
+    transform: scale(1.095);
+  }
+  .p12 .p12-pie:hover .p12-item {
+    transform: translateY(-9%) scale(1.02);
+  }
+  .p12 button.p12-move:not(:disabled):hover {
+    transform: translateY(-2px);
+    border-color: var(--tint);
+  }
+}
+@keyframes p12-place {
+  from {
+    transform: translateY(-14%) scale(1.03);
+  }
+  67% {
+    transform: translateY(1%) scale(1.03, 0.97);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes p12-serve {
+  from {
+    transform: translate(var(--p12-start)) scale(0.92);
+  }
+  72% {
+    transform: translateY(-8%) scale(1.03);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes p12-wiggle {
+  18%,
+  56% {
+    translate: -6% 0;
+  }
+  38%,
+  75% {
+    translate: 6% 0;
+  }
+}
+@keyframes p12-shine {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  27%,
+  58% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-26%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p12 * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

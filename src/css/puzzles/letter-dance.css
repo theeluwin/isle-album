@@ -1,0 +1,276 @@
+.p56-tools,
+.p56-stage,
+.p56-still {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.p56-touch {
+  outline: none;
+  cursor: pointer;
+}
+.p56-guide {
+  opacity: 0.68;
+  transition: opacity 0.2s;
+}
+.p56-cue {
+  transition: transform 0.2s;
+}
+.p56-touch:is(:focus-visible, :hover) .p56-guide {
+  opacity: 1;
+}
+.p56-touch:is(:focus-visible, :hover) .p56-cue {
+  transform: scale(1.045);
+  filter: brightness(1.04) saturate(1.19) drop-shadow(0 2px 3px #99523e36);
+}
+
+/* Orthographic actor strips slide as the two creases form a real valley.
+   Every angle projects back onto a sheet of the same paper length. */
+@property --p56-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: true;
+}
+.p56-fold {
+  position: relative;
+  margin: 1.5% auto;
+  max-width: calc(164dvh - 251px);
+}
+.p56-tools {
+  position: relative;
+}
+.p56-paper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70.177%;
+  perspective: 760px;
+  perspective-origin: 49.82% 50%;
+}
+.p56-half {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.p56-panel {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.p56-panel img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  max-width: none;
+  display: block;
+  pointer-events: none;
+}
+.p56-actor::after,
+.p56-crease::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.p56-crease::after {
+  background: #755536;
+  opacity: 0;
+}
+.p56-actor::after {
+  border-inline: 1px solid #805d372b;
+}
+.p56-panel {
+  transform: translateX(calc(var(--shift) * (1 - cos(var(--p56-angle)))))
+    rotateY(calc(var(--hinge) * var(--p56-angle)));
+}
+.p56-closed,
+.p56-closing {
+  --p56-angle: 90deg;
+}
+.p56-closing,
+.p56-opening {
+  animation: p56-pleat 0.57s cubic-bezier(0.36, 0.03, 0.3, 1) backwards;
+}
+.p56-opening {
+  animation-direction: reverse;
+}
+.p56-crease::after {
+  opacity: calc(0.15 * sin(var(--p56-angle)));
+}
+.p56-valley::after {
+  opacity: calc(0.32 * sin(var(--p56-angle)));
+}
+.p56-new-tab {
+  animation: p56-appear 0.25s 0.39s backwards;
+}
+.p56-joined {
+  animation: p56-closer 0.66s 0.55s cubic-bezier(0.32, 0.06, 0.26, 1) forwards;
+}
+.p56-heart {
+  animation: p56-blossom 0.5s 0.7s cubic-bezier(0.2, 0.7, 0.27, 1.48) backwards;
+}
+@keyframes p56-pleat {
+  from {
+    --p56-angle: 0deg;
+  }
+  to {
+    --p56-angle: 90deg;
+  }
+}
+@keyframes p56-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes p56-blossom {
+  from {
+    opacity: 0;
+    transform: translateY(13px) scale(0.24);
+  }
+}
+@keyframes p56-closer {
+  to {
+    transform: translateY(15%) scale(1.3);
+  }
+}
+@supports not (width: calc(1px * cos(1deg))) {
+  .p56-closed .p56-panel,
+  .p56-closing .p56-panel {
+    transform: translateX(var(--shift));
+  }
+  .p56-closed .p56-crease,
+  .p56-closing .p56-crease {
+    display: none;
+  }
+}
+
+.pz .pz-game .p56-stage {
+  width: min(100%, max(230px, calc(97dvh - 176px)));
+  margin: auto;
+  touch-action: none;
+}
+/* Keep the finished wreath still while the dancers change poses. Only
+   the outside petals change for the second step, hidden at the midpoint. */
+.p56-stage {
+  --snap: 0.42s;
+  --pose-at: calc(var(--snap) + 0.35s);
+  --pose-time: 1s;
+  --petals-at: calc(var(--pose-at) + var(--pose-time) + 0.38s);
+  --petals-time: 0.96s;
+}
+.p56-undo {
+  --pose-at: 0s;
+  --pose-time: 0.55s;
+}
+.p56-wheel {
+  transform: var(--p56-rest);
+}
+.p56-turn {
+  --settle: p56-settle var(--snap) cubic-bezier(0.28, 0.05, 0.25, 1) both;
+  animation: var(--settle);
+}
+.p56-next-ring {
+  animation:
+    var(--settle),
+    p56-petals var(--petals-time) var(--petals-at) ease-in-out forwards;
+}
+.p56-beat {
+  animation: p56-appear 0.42s var(--snap) ease-in-out backwards;
+}
+.p56-dissolve {
+  opacity: 0;
+  animation: p56-leave var(--pose-time) var(--pose-at) ease-in-out both;
+}
+.p56-matched .p56-arrows {
+  animation:
+    p56-dim var(--snap) ease-out both,
+    p56-dim var(--petals-time) var(--petals-at) ease-in reverse forwards;
+}
+.p56-finished .p56-arrows,
+.pz.won:has(.p56-stage) .pz-controls {
+  visibility: visible;
+  opacity: 0;
+  animation: p56-leave 0.42s ease-out both;
+}
+.p56-moving :is(.p56-touch, .p56-drag) {
+  pointer-events: none;
+}
+.p56-drag {
+  cursor: grab;
+}
+.p56-drag:active {
+  cursor: grabbing;
+}
+@keyframes p56-settle {
+  from {
+    transform: var(--p56-from);
+  }
+  to {
+    transform: var(--p56-to);
+  }
+}
+@keyframes p56-petals {
+  from {
+    opacity: 1;
+    transform: var(--p56-to);
+  }
+  48% {
+    opacity: 0;
+    transform: var(--p56-to);
+  }
+  52% {
+    opacity: 0;
+    transform: var(--p56-rest);
+  }
+  to {
+    opacity: 1;
+    transform: var(--p56-rest);
+  }
+}
+@keyframes p56-dim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.4;
+  }
+}
+@keyframes p56-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .pz .pz-game .p56-stage {
+    width: min(100%, calc(97dvh - 28px));
+  }
+  .p56-fold {
+    max-width: calc(162dvh - 53px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p56-wheel,
+  .p56-arrows,
+  .p56-beat,
+  .p56-joined,
+  .p56-closing,
+  .p56-opening,
+  .p56-heart,
+  .p56-new-tab {
+    animation: none !important;
+  }
+  .p56-cue,
+  .p56-guide {
+    transition: none;
+  }
+  .p56-dissolve {
+    display: none;
+  }
+}

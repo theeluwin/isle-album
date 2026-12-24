@@ -1,0 +1,116 @@
+.pz .p34-garden,
+.pz .p34-sky {
+  touch-action: none;
+  isolation: isolate;
+}
+.pz .p34-garden .p34-board {
+  cursor: grab;
+}
+.p34-piece.p34-moving .p34-board {
+  cursor: grabbing;
+}
+.p34-piece .p34-mark {
+  transition: opacity 0.13s;
+}
+.p34-under .p34-mark,
+.p34-board:focus-visible .p34-mark {
+  opacity: 1;
+}
+.p34-moving .p34-panel {
+  filter: drop-shadow(1px 4px 3px #47280955);
+}
+.p34-rotate .p34-disc {
+  transition: fill 0.25s;
+}
+.p34-rotate .p34-arrows {
+  transition: transform 0.35s cubic-bezier(0.26, 0.4, 0.19, 1);
+  transform-origin: 0 0;
+}
+.p34-rotate:focus-visible .p34-disc {
+  fill: #ffdf9f;
+}
+.p34-away {
+  animation: p34-away 0.5s ease both;
+  pointer-events: none;
+}
+.p34-sky .p34-thread {
+  animation: p34-sew 0.27s ease-out both;
+}
+.p34-sky .p34-linkable {
+  animation: p34-dash 2.2s linear infinite;
+}
+/* Pause briefly on the finished umbrella. Carry the very same stars over,
+   then let their reflection appear as the sheet settles at Jamie's end. */
+.p34-turning .p34-chart {
+  transform-origin: 0 0;
+  transform-box: view-box;
+  animation: p34-pivot 1.85s 0.68s cubic-bezier(0.56, 0, 0.25, 1) both;
+}
+.p34-turning .p34-hull {
+  animation: p34-light 0.66s 0.14s ease both;
+}
+.p34-turning .p34-sail {
+  animation: p34-light 1.34s 1.2s ease-in-out both;
+}
+.p34-turning .p34-reflections {
+  animation: p34-light 0.85s 2.05s ease both;
+}
+@media (hover: hover) {
+  .p34-rotate:hover .p34-disc {
+    fill: #ffe3a9;
+  }
+  .p34-rotate:hover .p34-arrows {
+    transform: rotate(28deg);
+  }
+  .p34-board:hover .p34-mark {
+    opacity: 0.72;
+  }
+  .p34-sky .p34-dots:hover path:last-child {
+    stroke: #fff2b3;
+    stroke-width: 2.7;
+  }
+  .p34-sky .p34-star:hover path {
+    fill: #ffcb67;
+  }
+}
+@keyframes p34-away {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes p34-pivot {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+@keyframes p34-light {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes p34-sew {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes p34-dash {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p34-sky *,
+  .p34-garden * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .p34-garden .p34-away {
+    display: none;
+  }
+}

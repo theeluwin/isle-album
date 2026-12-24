@@ -1,0 +1,129 @@
+.shade.puzzle {
+  padding: var(--top) clamp(74px, 8vw, 115px) var(--bot);
+}
+.puzzle .sheet {
+  width: min(100%, 636px);
+  padding: clamp(8px, 1.9vh, 18px) 18px 9px;
+  background: #fffbf2;
+  border-radius: 6px;
+}
+.puzzle h2 {
+  font-size: clamp(24px, 3.7vh, 31px);
+  margin-bottom: 10px;
+}
+.pz {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.pz-game {
+  width: 100%;
+}
+.pz-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: auto;
+  max-width: min(100%, max(255px, calc(111dvh - 180px)));
+  border-radius: 5px;
+  overflow: hidden;
+}
+.pz-scene.p34-sky {
+  max-width: min(100%, max(245px, calc(150dvh - 235px)));
+}
+.pz-scene [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.pz button:focus-visible,
+.pz-scene [role='button']:focus-visible {
+  filter: brightness(1.06) drop-shadow(0 0 2px #a57e3975);
+}
+.pz-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 4px;
+  border-top: 1px solid #87603730;
+}
+.pTool {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  color: var(--action);
+}
+.pTool:hover {
+  background: #f2e4ca;
+}
+.pTool svg {
+  width: 23px;
+  height: 23px;
+}
+.pz.won .pz-controls {
+  visibility: hidden;
+}
+@media (max-width: 757px) and (orientation: portrait) {
+  .shade.puzzle {
+    padding: calc(var(--top) + 48px) 7px var(--bot);
+  }
+  .puzzle .sheet {
+    padding: 11px 8px 4px;
+  }
+  .pz-controls {
+    padding-top: 1px;
+    margin-top: 8px;
+  }
+  .puzzle h2 {
+    margin-bottom: 7px;
+  }
+  .pz .p12-bakery,
+  .pz-scene.p34-garden {
+    max-width: min(100%, calc(108dvh - 192px));
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .shade.puzzle {
+    padding: 6px 64px;
+  }
+  .puzzle .sheet {
+    padding: 6px 9px;
+    position: relative;
+    width: min(100%, 660px);
+  }
+  .puzzle h2 {
+    position: absolute;
+    right: 1%;
+    width: 24%;
+    font-size: 21px;
+    top: 24%;
+  }
+  .pz {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 74% 26%;
+    align-items: center;
+  }
+  .pz-controls {
+    padding-top: 14px;
+    margin: 70px auto 0;
+    gap: 6px;
+  }
+  .pz .p12,
+  .pz-scene.p34-garden {
+    width: min(100%, calc(107dvh - 28px));
+    max-width: none;
+  }
+  .pz .p12-harbour {
+    width: min(100%, calc(150dvh - 130px));
+  }
+  .pz-scene.p34-sky {
+    max-width: min(100%, calc(150dvh - 48px));
+  }
+}
